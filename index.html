@@ -322,6 +322,7 @@
   @media screen {
     :root { --muted: #69736e; }
     .nums .d { color: var(--ink-2); }
+    .cover .way, .cover .skills { border-top: 1px solid var(--line); }
     .tocp .toc .row { margin-left: 0; margin-right: 0; }
     .nav .in { scrollbar-width: none; } .nav .in::-webkit-scrollbar { display: none; }
     .nums.n3 { margin-top: 15mm; }
@@ -405,6 +406,16 @@
     .cover .nums > div, .cover .way .wg > div { animation: rise .9s var(--ez) both; }
     .cover .nums > div:nth-child(1) { animation-delay: .16s; } .cover .nums > div:nth-child(2) { animation-delay: .22s; } .cover .nums > div:nth-child(3) { animation-delay: .28s; }
     .cover .way .wg > div:nth-child(1) { animation-delay: .3s; } .cover .way .wg > div:nth-child(2) { animation-delay: .36s; } .cover .way .wg > div:nth-child(3) { animation-delay: .42s; }
+    .cover .top ul li { animation: rise .9s var(--ez) both; }
+    .cover .top ul li:nth-child(1) { animation-delay: .1s; } .cover .top ul li:nth-child(2) { animation-delay: .17s; } .cover .top ul li:nth-child(3) { animation-delay: .24s; } .cover .top ul li:nth-child(4) { animation-delay: .31s; }
+    .cover .top img { animation: photo 1.4s var(--ez) both; }
+    @keyframes photo { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: none; } }
+    .cover .skills .chips span { animation: rise .8s var(--ez) both; animation-delay: calc(.5s + var(--i, 0) * .035s); }
+    .rail { animation: railin 1s ease .2s both; }
+    @keyframes railin { from { opacity: 0; } to { opacity: 1; } }
+    /* 결과 칸의 숫자는 칸이 나타난 뒤에 색이 든다 */
+    .js .item .res b.n { color: var(--ink); transition: color .9s ease .75s; }
+    .js .item.in .res b.n { color: var(--hot); }
     /* 프로젝트 머리 */
     .js .ph { border-bottom-color: transparent; position: relative; }
     .js .ph::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--acc); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ez); }
@@ -442,7 +453,7 @@
     .tocp .toc .row { position: relative; }
     .tocp .toc .row:hover { background: none; }
     .tocp .toc .row:hover .nm { text-decoration: none; }
-    .tocp .toc .row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--acc); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+    .tocp .toc .row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.22,1,.36,1); }
     .tocp .toc .row:hover::after { transform: none; }
   }
 </style>
@@ -550,6 +561,7 @@
     var id=a.getAttribute('href'),t=id.length>1&&document.querySelector(id);if(!t)return;e.preventDefault();
     go(id==='#top'?0:Math.min(t.getBoundingClientRect().top+window.scrollY,document.documentElement.scrollHeight-window.innerHeight));
     if(history.replaceState)history.replaceState(null,'',id);});
+  [].forEach.call(document.querySelectorAll('.cover .skills .chips span'),function(c,i){c.style.setProperty('--i',i);});
   [].forEach.call(document.querySelectorAll('.ba'),function(b){[].forEach.call(b.children,function(c,i){c.style.setProperty('--i',i);});});
   [].forEach.call(document.querySelectorAll('.fig svg'),function(svg){var w=svg.viewBox.baseVal.width||640;
     [].forEach.call(svg.children,function(c){var x=0;try{x=c.getBBox().x;}catch(e){}c.style.setProperty('--i',(Math.max(0,x)/w).toFixed(3));
