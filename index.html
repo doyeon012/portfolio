@@ -403,6 +403,7 @@
   @media screen and (prefers-reduced-motion: no-preference) {
     :root { --ez: cubic-bezier(.22,1,.36,1); }
     html.js { scroll-behavior: auto; }
+    html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
     .cover .nums > div, .cover .way .wg > div { animation: rise .9s var(--ez) both; }
     .cover .nums > div:nth-child(1) { animation-delay: .16s; } .cover .nums > div:nth-child(2) { animation-delay: .22s; } .cover .nums > div:nth-child(3) { animation-delay: .28s; }
     .cover .way .wg > div:nth-child(1) { animation-delay: .3s; } .cover .way .wg > div:nth-child(2) { animation-delay: .36s; } .cover .way .wg > div:nth-child(3) { animation-delay: .42s; }
@@ -466,7 +467,7 @@
 <header class="top">
 <div class="idrow"><img src="photo.jpg" alt="김도연"><div><p class="role">백엔드 기반 풀스택 개발자 · 2년 차</p><p class="name">김도연</p></div>
 <dl class="contact">
-  <div><dt>거주지</dt><dd>경기도 수원</dd></div>
+  <div><dt>거주지</dt><dd>경기도 수원시 화서동</dd></div>
   <div><dt>메일</dt><dd><a href="mailto:kim2004on@gmail.com">kim2004on@gmail.com</a></dd></div>
   <div><dt>GitHub</dt><dd><a href="https://github.com/doyeon012">github.com/doyeon012</a></dd></div>
 </dl></div>
@@ -537,6 +538,7 @@
   window.addEventListener('scroll',tick,{passive:true}); tick();
 })();
 </script>
+<script src="lenis.min.js"></script>
 <script>
 (function(){
   var links=[].slice.call(document.querySelectorAll('.rail a[href^="#"]'));
@@ -551,9 +553,12 @@
   }
   window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',function(){last=-1;tick();});tick();
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var lenis=null;
+  if(window.Lenis){lenis=new Lenis({duration:1.15,easing:function(t){return 1-Math.pow(1-t,4);},smoothWheel:true});
+    (function loop(t){lenis.raf(t);requestAnimationFrame(loop);})(performance.now());}
   var raf=0;
   function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
-  function go(y){stop();var y0=window.scrollY,d=y-y0,T=Math.min(3800,Math.max(1200,900+Math.abs(d)*.6)),t0=null;
+  function go(y){if(lenis){lenis.scrollTo(y,{duration:Math.min(3.8,Math.max(1.2,.9+Math.abs(y-window.scrollY)*.0006)),easing:function(p){return (1-Math.cos(Math.PI*p))/2;}});return;}stop();var y0=window.scrollY,d=y-y0,T=Math.min(3800,Math.max(1200,900+Math.abs(d)*.6)),t0=null;
     function f(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/T),e=(1-Math.cos(Math.PI*p))/2;window.scrollTo(0,y0+d*e);raf=p<1?requestAnimationFrame(f):0;}
     raf=requestAnimationFrame(f);}
   ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){window.addEventListener(ev,stop,{passive:true});});
