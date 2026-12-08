@@ -353,9 +353,45 @@
     .ba .pa { margin-left: 0; flex-basis: 100%; }
     .fig { margin-left: 0; overflow-x: auto; } .fig svg { min-width: 560px; }
   }
+  /* 넓은 화면: 종이처럼 가운데 끼우지 않고, 왼쪽에 고정 메뉴 + 오른쪽 본문 */
+  @media screen and (min-width: 1100px) {
+    html { background: #fff; }
+    body { max-width: 1160px; box-shadow: none; padding: 0 44px 140px; display: grid; grid-template-columns: 210px minmax(0, 780px); column-gap: 96px; justify-content: center; }
+    body > * { grid-column: 2; }
+    .nav { display: none; }
+    .rail { grid-column: 1; grid-row: 1 / span 40; align-self: start; position: sticky; top: 0; height: 100vh; padding: 104px 0 40px; display: flex; flex-direction: column; }
+    .rail .who { font-size: 13pt; font-weight: 780; letter-spacing: -.03em; color: var(--ink); }
+    .rail .what { margin-top: 4px; font-size: 8.6pt; color: var(--acc); font-weight: 650; }
+    .rail ol { list-style: none; margin: 34px 0 0; padding: 0; border-left: 1px solid var(--line); }
+    .rail li a { display: block; margin-left: -1px; padding: 6px 0 6px 16px; border-left: 2px solid transparent; font-size: 9pt; color: var(--muted); transition: color .2s, border-color .2s; }
+    .rail li a:hover { color: var(--ink); }
+    .rail li a.cur { color: var(--ink); font-weight: 650; border-left-color: var(--acc); }
+    .rail li.g { margin-top: 14px; padding-left: 16px; font-size: 7.6pt; color: var(--acc); font-weight: 650; }
+    .rail .links { margin-top: auto; display: grid; gap: 4px; font-size: 8.4pt; color: var(--ink-2); }
+    .rail .links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .cover { padding-top: 96px; }
+    .proj, .proj.brk { padding-top: 120px; }
+    .tocp { margin-top: 120px; }
+    .ph .back { display: none; }
+  }
+  @media screen and (max-width: 1099px) { .rail { display: none; } }
+  @media screen {
+    .nums .n, .ba .n { font-variant-numeric: tabular-nums; }
+    .fig .ln { stroke-dasharray: 60; stroke-dashoffset: 60; } .fig .ah { opacity: 0; }
+    .item.in .fig .ln { stroke-dashoffset: 0; transition: stroke-dashoffset .7s ease .35s; } .item.in .fig .ah { opacity: 1; transition: opacity .3s ease .9s; }
+    html:not(.js) .fig .ln { stroke-dashoffset: 0; } html:not(.js) .fig .ah { opacity: 1; }
+    .cover .top, .cover .nums, .cover .way, .cover .skills { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .cover .nums { animation-delay: .12s; } .cover .way { animation-delay: .22s; } .cover .skills { animation-delay: .32s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  }
+  @media screen and (prefers-reduced-motion: reduce) {
+    .cover .top, .cover .nums, .cover .way, .cover .skills { animation: none; }
+    .fig .ln { stroke-dashoffset: 0; transition: none; } .fig .ah { opacity: 1; transition: none; }
+  }
 </style>
 </head>
 <body>
+<aside class="rail"><p class="who">김도연</p><p class="what">백엔드 기반 풀스택 개발자</p><ol><li><a href="#top">소개</a></li><li class="g">조직도 구축</li><li><a href="#s1">K사 IN 조직도</a></li><li><a href="#s2">M사 US 조직도</a></li><li><a href="#s3">M사 CN 조직도·인사카드</a></li><li class="g">SaaS · 사내 솔루션</li><li><a href="#s6">조직도 ORGC</a></li><li><a href="#s7">업무 포털</a></li><li class="g">운영 시스템</li><li><a href="#s4">K사 MX VOC</a></li><li><a href="#s5">K사 MX EHS·Facility</a></li></ol><p class="links"><a href="mailto:kim2004on@gmail.com">kim2004on@gmail.com</a><a href="https://github.com/doyeon012">github.com/doyeon012</a></p></aside>
 <div class="bar"></div><nav class="nav"><div class="in"><a class="me" href="#top">김도연</a><a href="#s1">IN 조직도</a><a href="#s2">US 조직도</a><a href="#s3">CN 조직도·인사카드</a><a href="#s6">ORGC</a><a href="#s7">업무 포털</a><a href="#s4">VOC</a><a href="#s5">EHS·Facility</a></div></nav>
 
 <section class="cover" id="top">
@@ -431,6 +467,20 @@
     links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
   }
   window.addEventListener('scroll',tick,{passive:true}); tick();
+})();
+</script>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.rail a[href^="#"]')).filter(function(a){return a.getAttribute('href').length>1&&a.getAttribute('href').charAt(0)==='#';});
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function tick(){var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<180)cur=i;});links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});}
+  window.addEventListener('scroll',tick,{passive:true});tick();
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+    var node=e.target.firstChild;if(!node||node.nodeType!==3)return;var end=parseInt(node.nodeValue,10),t0=null;
+    function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/800);p=1-Math.pow(1-p,3);node.nodeValue=String(Math.round(end*p));if(p<1)requestAnimationFrame(step);else node.nodeValue=String(end);}
+    node.nodeValue='0';requestAnimationFrame(step);});},{threshold:.6});
+  [].forEach.call(document.querySelectorAll('.nums .n, .ba .n'),function(el){var n=el.firstChild;if(n&&n.nodeType===3&&/^[0-9]+$/.test(n.nodeValue.trim())&&parseInt(n.nodeValue,10)>1)io.observe(el);});
 })();
 </script>
 </body>
